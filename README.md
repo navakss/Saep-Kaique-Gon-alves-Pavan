@@ -133,3 +133,9 @@ Kaique Gonçalves Pavan/
 - Não publique o arquivo `api/.env`, pois ele contém chaves de autenticação e criptografia.
 - O arquivo `api/.env` está incluído para facilitar a execução local no XAMPP padrão.
 - Para atualizar as tabelas de acordo com o `schema.prisma`, use `npm run db:sincronizar` dentro de `api`, depois de importar/criar o banco.
+
+
+## Usuário Padrão:
+
+- admin@clinica.com
+- 123456
