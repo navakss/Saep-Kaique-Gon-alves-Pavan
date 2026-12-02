@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Usuario {
+  id     Int     @id @default(autoincrement())
+  nome   String  @db.VarChar(191)
+  email  String  @unique @db.VarChar(191)
+  senha  String  @db.VarChar(255)
+  ativo  Boolean @default(true)
+}
+
+model Tutor {
+  id               Int    @id @default(autoincrement())
+  nome             String @db.VarChar(191)
+  cpfCriptografado String @db.VarChar(255)
+  telefone         String @db.VarChar(30)
+  email            String @db.VarChar(191)
+  endereco         String? @db.VarChar(191)
+  pets             Pet[]
+}
+
+model Pet {
+  id           Int           @id @default(autoincrement())
+  nome         String        @db.VarChar(191)
+  especie      String        @db.VarChar(100)
+  raca         String        @db.VarChar(100)
+  idade        Int?
+  tutorId      Int
+  tutor        Tutor         @relation(fields: [tutorId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  agendamentos Agendamento[]
+}
+
+model Agendamento {
+  id      Int      @id @default(autoincrement())
+  data    DateTime @db.DateTime(3)
+  horario String   @db.VarChar(5)
+  motivo  String   @db.VarChar(191)
+  status  String   @default("Agendado") @db.VarChar(50)
+  petId   Int
+  pet     Pet      @relation(fields: [petId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+}

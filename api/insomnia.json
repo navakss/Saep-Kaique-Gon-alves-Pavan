@@ -1,0 +1,376 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-02T13:38:54.272218Z",
+  "__export_source": "insomnia.desktop.app:v2026.12",
+  "resources": [
+    {
+      "_id": "wrk_vet",
+      "_type": "workspace",
+      "name": "Clínica Veterinária API",
+      "description": "Requisições para testar a API da Clínica Veterinária."
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "parentId": "wrk_vet",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:3000",
+        "token": "COLE_AQUI_O_TOKEN_DO_LOGIN"
+      }
+    },
+    {
+      "_id": "fld_status",
+      "_type": "request_group",
+      "parentId": "wrk_vet",
+      "name": "Status"
+    },
+    {
+      "_id": "req_root",
+      "_type": "request",
+      "parentId": "fld_status",
+      "name": "API",
+      "method": "GET",
+      "url": "{{ _.base_url }}/",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_status",
+      "_type": "request",
+      "parentId": "fld_status",
+      "name": "Conexão com o banco",
+      "method": "GET",
+      "url": "{{ _.base_url }}/status",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "fld_usuario",
+      "_type": "request_group",
+      "parentId": "wrk_vet",
+      "name": "Usuário"
+    },
+    {
+      "_id": "req_login",
+      "_type": "request",
+      "parentId": "fld_usuario",
+      "name": "Login e geração do token",
+      "method": "POST",
+      "url": "{{ _.base_url }}/usuario/login",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"admin@clinica.com\",\n  \"senha\": \"123456\"\n}"
+      }
+    },
+    {
+      "_id": "req_atual",
+      "_type": "request",
+      "parentId": "fld_usuario",
+      "name": "Usuário autenticado",
+      "method": "GET",
+      "url": "{{ _.base_url }}/usuario/atual",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      }
+    },
+    {
+      "_id": "fld_tutor",
+      "_type": "request_group",
+      "parentId": "wrk_vet",
+      "name": "Tutores"
+    },
+    {
+      "_id": "req_tutor_list",
+      "_type": "request",
+      "parentId": "fld_tutor",
+      "name": "Listar tutores",
+      "method": "GET",
+      "url": "{{ _.base_url }}/tutor/listar",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      }
+    },
+    {
+      "_id": "req_tutor_search",
+      "_type": "request",
+      "parentId": "fld_tutor",
+      "name": "Pesquisar tutores",
+      "method": "GET",
+      "url": "{{ _.base_url }}/tutor/listar?busca=Maria",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      }
+    },
+    {
+      "_id": "req_tutor_create",
+      "_type": "request",
+      "parentId": "fld_tutor",
+      "name": "Cadastrar tutor",
+      "method": "POST",
+      "url": "{{ _.base_url }}/tutor/cadastrar",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Maria da Silva\",\n  \"cpf\": \"12345678901\",\n  \"telefone\": \"11999999999\",\n  \"email\": \"maria@email.com\",\n  \"endereco\": \"Rua Central, 100\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      }
+    },
+    {
+      "_id": "req_tutor_get",
+      "_type": "request",
+      "parentId": "fld_tutor",
+      "name": "Buscar tutor",
+      "method": "GET",
+      "url": "{{ _.base_url }}/tutor/buscar/1",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      }
+    },
+    {
+      "_id": "req_tutor_update",
+      "_type": "request",
+      "parentId": "fld_tutor",
+      "name": "Atualizar tutor",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/tutor/atualizar/1",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Maria da Silva Atualizado\",\n  \"cpf\": \"12345678901\",\n  \"telefone\": \"11999999999\",\n  \"email\": \"maria@email.com\",\n  \"endereco\": \"Rua Central, 100\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      }
+    },
+    {
+      "_id": "fld_pet",
+      "_type": "request_group",
+      "parentId": "wrk_vet",
+      "name": "Pets"
+    },
+    {
+      "_id": "req_pet_list",
+      "_type": "request",
+      "parentId": "fld_pet",
+      "name": "Listar pets",
+      "method": "GET",
+      "url": "{{ _.base_url }}/pet/listar",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      }
+    },
+    {
+      "_id": "req_pet_create",
+      "_type": "request",
+      "parentId": "fld_pet",
+      "name": "Cadastrar pet",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pet/cadastrar",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Rex\",\n  \"especie\": \"Cachorro\",\n  \"raca\": \"SRD\",\n  \"idade\": 4,\n  \"tutorId\": 1\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      }
+    },
+    {
+      "_id": "req_pet_get",
+      "_type": "request",
+      "parentId": "fld_pet",
+      "name": "Buscar pet",
+      "method": "GET",
+      "url": "{{ _.base_url }}/pet/buscar/1",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      }
+    },
+    {
+      "_id": "req_pet_update",
+      "_type": "request",
+      "parentId": "fld_pet",
+      "name": "Atualizar pet",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/pet/atualizar/1",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Rex\",\n  \"especie\": \"Cachorro\",\n  \"raca\": \"SRD\",\n  \"idade\": 5,\n  \"tutorId\": 1\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      }
+    },
+    {
+      "_id": "fld_agendamento",
+      "_type": "request_group",
+      "parentId": "wrk_vet",
+      "name": "Agendamentos"
+    },
+    {
+      "_id": "req_agendamento_list",
+      "_type": "request",
+      "parentId": "fld_agendamento",
+      "name": "Listar agendamentos",
+      "method": "GET",
+      "url": "{{ _.base_url }}/agendamento/listar",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      }
+    },
+    {
+      "_id": "req_agendamento_create",
+      "_type": "request",
+      "parentId": "fld_agendamento",
+      "name": "Cadastrar agendamento",
+      "method": "POST",
+      "url": "{{ _.base_url }}/agendamento/cadastrar",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"data\": \"2026-12-10\",\n  \"horario\": \"09:30\",\n  \"motivo\": \"Consulta de rotina\",\n  \"petId\": 1\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      }
+    },
+    {
+      "_id": "req_agendamento_get",
+      "_type": "request",
+      "parentId": "fld_agendamento",
+      "name": "Buscar agendamento",
+      "method": "GET",
+      "url": "{{ _.base_url }}/agendamento/buscar/1",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      }
+    },
+    {
+      "_id": "req_agendamento_update",
+      "_type": "request",
+      "parentId": "fld_agendamento",
+      "name": "Atualizar data e horário",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/agendamento/atualizar/1",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"data\": \"2026-12-11\",\n  \"horario\": \"10:00\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      }
+    }
+  ]
+}

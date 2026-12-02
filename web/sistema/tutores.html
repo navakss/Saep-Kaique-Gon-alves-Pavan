@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Veterinária | Tutores</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-pagina="tutores">
+    <div class="estrutura">
+        <aside class="menu-lateral">
+            <div class="marca"><div class="simbolo">CV</div><div><strong>Clínica Vet</strong><span>Gestão de atendimentos</span></div></div>
+            <nav class="navegacao">
+                <a href="../principal.html">Visão geral</a>
+                <a class="ativo" href="tutores.html">Tutores</a>
+                <a href="pets.html">Pets</a>
+                <a href="agendamentos.html">Agendamentos</a>
+            </nav>
+            <button id="botao-sair" class="botao-sair">Sair do sistema</button>
+        </aside>
+        <main class="conteudo">
+            <header class="barra-superior"><div><p class="sobretitulo">CADASTROS</p><h1>Gerenciamento de tutores</h1></div><div class="usuario-logado"><span class="bolinha-usuario">U</span><div><small>Usuário conectado</small><strong id="nome-usuario">Carregando...</strong></div></div></header>
+            <section class="cartao">
+                <div class="cabecalho-cartao"><div><h2>Tutores cadastrados</h2><p>Pesquise, consulte e edite os dados dos tutores.</p></div><button id="botao-novo-tutor" class="botao botao-principal">+ Novo tutor</button></div>
+                <form id="form-busca-tutor" class="busca"><input type="search" id="busca-tutor" placeholder="Buscar por nome, CPF, telefone ou e-mail"><button class="botao botao-escuro" type="submit">Buscar</button><button class="botao botao-claro" type="button" id="limpar-busca">Limpar</button></form>
+                <p id="mensagem-tutores" class="mensagem" aria-live="polite"></p>
+                <div class="tabela-rolagem"><table><thead><tr><th>Nome</th><th>CPF</th><th>Telefone</th><th>E-mail</th><th>Endereço</th><th>Ação</th></tr></thead><tbody id="tabela-tutores"></tbody></table></div>
+            </section>
+        </main>
+    </div>
+
+    <div class="fundo-modal" id="modal-tutor">
+        <section class="janela-modal"><div class="cabecalho-modal"><div><p class="sobretitulo">DADOS DO TUTOR</p><h2 id="titulo-modal-tutor">Novo tutor</h2></div><button class="fechar-modal" type="button" data-fechar="modal-tutor">×</button></div>
+            <form id="form-tutor" class="formulario">
+                <input type="hidden" id="id-tutor">
+                <label for="nome-tutor">Nome completo</label><input id="nome-tutor" required maxlength="191">
+                <label for="cpf-tutor">CPF</label><input id="cpf-tutor" placeholder="000.000.000-00" required maxlength="14">
+                <div class="duas-colunas"><div><label for="telefone-tutor">Telefone</label><input id="telefone-tutor" required></div><div><label for="email-tutor">E-mail</label><input id="email-tutor" type="email" required></div></div>
+                <label for="endereco-tutor">Endereço</label><input id="endereco-tutor">
+                <p id="mensagem-form-tutor" class="mensagem"></p>
+                <div class="acoes-modal"><button class="botao botao-claro" type="button" data-fechar="modal-tutor">Cancelar</button><button class="botao botao-principal" type="submit">Salvar tutor</button></div>
+            </form>
+        </section>
+    </div>
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/login.js"></script>
+    <script src="../js/app.js"></script>
+</body>
+</html>

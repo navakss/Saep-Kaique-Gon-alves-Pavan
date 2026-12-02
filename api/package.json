@@ -1,0 +1,25 @@
+{
+    "name": "api-clinica-veterinaria",
+    "version": "1.0.0",
+    "description": "API do sistema de gestão da clínica veterinária",
+    "main": "server.js",
+    "scripts": {
+        "dev": "node --watch server.js",
+        "start": "node server.js",
+        "gerar": "prisma generate",
+        "db:sincronizar": "prisma db push",
+        "admin:criar": "node scripts/criar-admin.js"
+    },
+    "dependencies": {
+        "@prisma/adapter-mariadb": "7.10.1",
+        "@prisma/client": "7.10.1",
+        "bcryptjs": "3.0.2",
+        "cors": "2.8.6",
+        "dotenv": "17.4.2",
+        "express": "5.2.1",
+        "jsonwebtoken": "9.0.2"
+    },
+    "devDependencies": {
+        "prisma": "7.10.1"
+    }
+}

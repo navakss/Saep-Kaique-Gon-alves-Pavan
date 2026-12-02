@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Veterinária | Início</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-pagina="principal">
+    <div class="estrutura">
+        <aside class="menu-lateral">
+            <div class="marca">
+                <div class="simbolo">CV</div>
+                <div><strong>Clínica Vet</strong><span>Gestão de atendimentos</span></div>
+            </div>
+            <nav class="navegacao">
+                <a class="ativo" href="principal.html">Visão geral</a>
+                <a href="sistema/tutores.html">Tutores</a>
+                <a href="sistema/pets.html">Pets</a>
+                <a href="sistema/agendamentos.html">Agendamentos</a>
+            </nav>
+            <button id="botao-sair" class="botao-sair">Sair do sistema</button>
+        </aside>
+
+        <main class="conteudo">
+            <header class="barra-superior">
+                <div><p class="sobretitulo">PAINEL PRINCIPAL</p><h1>Visão geral</h1></div>
+                <div class="usuario-logado"><span class="bolinha-usuario">U</span><div><small>Usuário conectado</small><strong id="nome-usuario">Carregando...</strong></div></div>
+            </header>
+
+            <section class="boas-vindas">
+                <div><p class="sobretitulo">CLÍNICA VETERINÁRIA</p><h2>Olá, <span id="saudacao-usuario">bem-vindo</span>!</h2><p>Veja os cadastros e acompanhe a rotina de atendimento.</p></div>
+                <div class="desenho-pata">✚</div>
+            </section>
+
+            <section class="resumo">
+                <article class="cartao-resumo"><span class="icone-resumo">T</span><p>Tutores cadastrados</p><strong id="total-tutores">—</strong></article>
+                <article class="cartao-resumo"><span class="icone-resumo">P</span><p>Pets cadastrados</p><strong id="total-pets">—</strong></article>
+                <article class="cartao-resumo"><span class="icone-resumo">A</span><p>Agendamentos</p><strong id="total-agendamentos">—</strong></article>
+            </section>
+
+            <section class="cartao">
+                <div class="cabecalho-cartao"><div><h2>Acesso rápido</h2><p>Escolha o que deseja fazer.</p></div></div>
+                <div class="atalhos">
+                    <a href="sistema/tutores.html"><strong>Gerenciar tutores</strong><span>Pesquisar e atualizar dados</span></a>
+                    <a href="sistema/pets.html"><strong>Gerenciar pets</strong><span>Cadastrar animais e seus tutores</span></a>
+                    <a href="sistema/agendamentos.html"><strong>Gerenciar agendamentos</strong><span>Consultar e alterar datas</span></a>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/login.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
